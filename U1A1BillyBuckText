@@ -1,0 +1,32 @@
+import java.util.Scanner;
+import java.text.DecimalFormat;
+
+public class U1A1BillyBuckText {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Ask user for pizza diameter
+        System.out.print("Enter the diameter of the pizza in inches: ");
+        double diameter = sc.nextDouble();
+
+        // Prices
+        double labourPrice = 2.00;
+        double storePrice = 2.50;
+        double materialPrice = 1.25 * diameter;
+
+        // Find Total
+        double totalPrice = labourPrice + storePrice + materialPrice;
+
+        // Format the cost
+        DecimalFormat df = new DecimalFormat("$#,###,##0.00");
+
+        // Output total
+        System.out.println("Pizza Size: " + diameter + " inches");
+        System.out.println("Labour Price: " + df.format(labourPrice));
+        System.out.println("Store Price: " + df.format(storePrice));
+        System.out.println("Material Price: " + df.format(materialPrice));
+        System.out.println("Total Price: " + df.format(totalPrice));
+
+        sc.close();
+    }
+}
