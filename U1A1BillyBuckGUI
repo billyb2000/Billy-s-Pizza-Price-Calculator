@@ -1,0 +1,35 @@
+import javax.swing.*;
+import java.text.DecimalFormat;
+
+public class U1A1BillyBuckGUI {
+    public static void main(String[] args) {
+        // Ask user for diameter using dialog
+        String input = JOptionPane.showInputDialog("Enter the diameter of the pizza in inches:");
+        double diameter = Double.parseDouble(input);
+
+        // Prices
+        double labourPrice = 2.00;
+        double storePrice = 2.50;
+        double materialPrice = 1.25 * diameter;
+        double totalPrice = labourPrice + storePrice + materialPrice;
+
+        // Format the cost
+        DecimalFormat df = new DecimalFormat("$#,###,##0.00");
+
+        // create message 
+        String message = "Pizza Size: " + diameter + " inches\n"
+                + "Labour Price: " + df.format(labourPrice) + "\n"
+                + "Store Price: " + df.format(storePrice) + "\n"
+                + "Material Price: " + df.format(materialPrice) + "\n"
+                + "Total Price: " + df.format(totalPrice);
+
+        // Show result 
+        JOptionPane.showMessageDialog(
+        null, 
+        message, 
+        "🍕 Pizza Price Calculator 🍕", 
+        JOptionPane.PLAIN_MESSAGE
+    );
+
+    }
+}
